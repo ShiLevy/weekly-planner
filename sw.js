@@ -1,4 +1,4 @@
-var V = 'planner-v3';
+var V = 'planner-v9';
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
@@ -18,7 +18,7 @@ self.addEventListener('fetch', function (e) {
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
   if (req.mode === 'navigate') {
     // Page: try the network so updates arrive, fall back to the saved copy offline.
-    e.respondWith(fetch(req).then(function (r) {
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(function (r) {
       var copy = r.clone();
       caches.open(V).then(function (c) { c.put('index.html', copy); });
       return r;
